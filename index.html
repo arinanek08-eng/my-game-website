@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Школа Искусств</title>
+    
+    <!-- Подключение иконок Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Основная стилизация страницы -->
+    <style>
+        /* Базовые стили */
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #6282ec; /* Цвет фона */
+            color: #3b3d4e; /* Основной цвет текста */
+            margin: 0;
+            padding-top: 70px; /* Отступ для фиксированного меню */
+        }
+
+        .main-bg { background-color: #3c90d6; }
+        .dark-blue-gradient { background: linear-gradient(135deg, #2c3e50, #4ca1af); }
+        .text-white { color: white !important; }
+
+        /* Фиксированное боковое меню */
+        .sidebar {
+            position: sticky;
+            top: 20px; /* Немного отступаем сверху */
+            width: 250px;
+            height: fit-content;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .color-button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            color: inherit;
+            text-decoration: none; /* Убираем подчеркивание у ссылок */
+        }
+        .pink   { background: linear-gradient(45deg, #e150d5, #e150d5); }
+        .red    { background: linear-gradient(45deg, #da3434, #da3434); }
+        .orange { background: linear-gradient(45deg, #ee7529, #ee7529); }
+        .yellow { background: linear-gradient(45deg, #f2d22f, #f2d22f); }
+        .green  { background: linear-gradient(45deg, #25c93b, #25c93b); }
+        .lightblue { background: linear-gradient(45deg, #52c5ef, #52c5ef); }
+        .blue   { background: linear-gradient(45deg, #0c70e1, #0c70e1); }
+        .purple { background: linear-gradient(45deg, #a04be6, #a04be6); }
+
+        .color-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Стили для блоков контента */
+        main {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 300px; /* Отступ слева, равный ширине меню */
+        }
+
+        section {
+            margin-bottom: 60px;
+            padding: 40px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        h2 {
+            border-left: 5px solid #2379db;
+            padding-left: 15px;
+            color: #375fe2;
+        }
+
+        /* Карточки для изображений */
+        .image-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .image-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .image-card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9; /* Современное соотношение сторон */
+            object-fit: cover;
+        }
+        .figcaption {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.8);
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        /* Блоки курсов и дисциплин */
+        .course-block, .discipline-block {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="%23fff"/></svg>')
+                        center/cover no-repeat;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, rgba(255,255,255,0), rgba(0,0,0,0.2), rgba(255,255,255,0));
+            margin: 25px 0;
+        }
+    </style>
+</head>
+<body class="main-bg">
+
+    <!-- Верхняя панель (шапка) -->
+    <header class="top-panel dark-blue-gradient text-center py-4 fixed w-full">
+        <h1 class="text-white">Школа искусств</h1>
+    </header>
+
+    <div class="container d-flex flex-wrap justify-content-start align-items-start">
+        <!-- Левое меню с кнопками -->
+        <nav class="sidebar col-md-3 p-4">
+            <button onclick="scrollToSection('personal-section')" class="color-button pink"><i class="fas fa-user"></i> Личный кабинет</button>
+            <button onclick="scrollToSection('about-section')" class="color-button red"><i class="fas fa-info-circle"></i> О школе</button>
+            <button onclick="scrollToSection('courses-section')" class="color-button orange"><i class="fas fa-book-open"></i> Курсы и программы</button>
+            <button onclick="scrollToSection('events-section')" class="color-button yellow"><i class="fas fa-calendar-days"></i> Мероприятия</button>
+            <button onclick="scrollToSection('teachers-section')" class="color-button green"><i class="fas fa-chalkboard-teacher"></i> Преподаватели</button>
+            <button onclick="scrollToSection('timetable-section')" class="color-button lightblue"><i class="far fa-clock"></i> Расписание</button>
+            <button onclick="scrollToSection('enroll-section')" class="color-button blue"><i class="fas fa-edit"></i> Запись на курсы</button>
+            <button onclick="scrollToSection('contacts-section')" class="color-button purple"><i class="fas fa-address-card"></i> Контакты</button>
+        </nav>
+
+        <!-- Основное содержимое страницы -->
+        <main class="content col-md-9 p-5 bg-light rounded shadow-sm">
+            
+            <!-- Блок "Личный кабинет" -->
+            <section id="personal-section">
+                <h2>Ваш творческий профиль</h2>
+                <p>Здесь вы можете управлять своими курсами, просматривать расписание и записываться на новые занятия.</p>
+                <div class="d-flex gap-3 mt-4 justify-content-center button-group">
+                    <button class="white-button w-25">Войти</button>
+                    <button class="white-button w-25">Зарегистрироваться</button>
+                    <button class="white-button w-25">Записаться на пробный урок</button>
+                </div>
+            </section>
+
+            <!-- Блок "О школе" -->
+            <section id="about-section">
+                <blockquote class="school-mission">
+                    <p>"Под одной крышей мы собрали множество направлений, чтобы вы могли найти то, что отзовётся в вашем сердце: от классической живописи до цифрового искусства."</p>
+                    <p>"Наша миссия — раскрыть ваш уникальный талант в атмосфере вдохновения и поддержки."</p>
+                </blockquote>
+                
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6 image-card">
+                        <img src="images/image 1.jpg" alt="Студенты за мольбертами">
+                        <figcaption>Творческий процесс в действии</figcaption>
+                    </div>
+                    <div class="col-md-6 image-card">
+                        <img src="images/image 6.jpg" alt>
+                        <figcaption>Наши юные таланты на сцене</figcaption>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Блок "Курсы и программы" -->
+            <section id="courses-section">
+                <h2>Программы обучения</h2>
+                <article class="course-block">
+                    <h3>Раннее эстетическое развитие (3–6 лет)</h3>
+                    <p><strong>Программы:</strong> «Волшебные краски», «Музыкальная карусель».</p>
+                </article>
+                <article class="course-block">
+                    <h3>Детская школа искусств (7–12 лет)</h3>
+                    <p><strong>Программы:</strong> «Юный художник», «Хореография для детей».</p>
+                </article>
+                <article class="course-block">
+                    <h3>Подростковая студия (13–17 лет)</h3>
+                    <p><strong>Программы:</strong> «Академический рисунок», «Подготовка к творческому вузу».</p>
+                </article>
+                <article class="course-block">
+                    <h3>Взрослая студия (18+)</h3>
+                    <p>Реализуйте мечту или найдите хобби. Занятия по вечерам.</p>
+                </article>
+            </section>
+
+            <!-- Блок "Мероприятия" -->
+            <section id="events-section">
+                <h2>События и жизнь школы</h2>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Концерты и отчетные выступления</li>
+                    <li class="list-group-item">Художественные выставки</li>
+                    <li class="list-group-item">Мастер-классы от ведущих специалистов</li>
+                </ul>
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6 image-card">
+                        <img src="images/image 4.jpg" alt="Фото с концерта">
+                        <figcaption>Атмосфера живого выступления</figcaption>
+                    </div>
+                    <div class="col-md-6 image-card">
+                        <img src="images/image 3.jpg" alt="Выставка работ студентов">
+                        <figcaption>Галерея наших достижений</figcaption>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Блок "Преподаватели" -->
+            <section id="teachers-section">
+                <h2>Наставники и дисциплины</h2>
+                <article class="discipline-block">
+                    <h3>«Сольфеджио»</h3>
+                    <p>(для музыкантов) - Основа музыкальной грамоты.</p>
+                </article>
+                <article class="discipline-block">
+                    <h3>«История искусства»</h3>
+                    <p>(для художников) - Путешествие через эпохи и стили.</p>
+                </article>
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6 image-card">
+                        <img src="images/image 5.jpg" alt>
+                        <figcaption>Иван Иванович Иванов</figcaption>
+                    </div>
+                    <div class="col-md-6 image-card">
+                        <img src="images/mage 7.jpg" alt>
+                        <figcaption>Мария Сергеевна Петрова</figcaption>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Блок "Расписание" -->
+            <section id="timetable-section">
+                <h2>График занятий</h2>
+                <img src="images/image 11.jpg" alt=>
+               <img alt="Расписание Школы искусств" class="img-fluid rounded" id="019ed628-67f0-793f-9178-16290a43f3a5">
+            </section>
+
+            <!-- Блок "Запись на курс" -->
+            <section id="enroll-section">
+                <h2>Первый шаг к творчеству!</h2>
+                <p>Оставьте заявку, и мы подберем для вас идеальное направление.</p>
+                <div class="d-grid gap-2 mt-4">
+                    <button class="green-btn btn-lg">Записаться на пробный урок</button>
+                </div>
+            </section>
+
+            <!-- Блок "Контакты" -->
+            <section id="contacts-section">
+                <h2>Связаться с нами</h2>
+                <address>
+                    <strong>Телефон школы:</strong> +7 911 123 45 67<br>
+                    <strong>Email:</strong> info@art-academy.ru<br>
+                    <strong>Адрес:</strong> г. Санкт-Петербург, ул. Творческая, д. 10
+                </address>
+            </section>
+    </main>
+    </div>
+
+    <!-- Скрипт для плавной прокрутки -->
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                // Плавная прокрутка к элементу
+                window.scrollTo({
+                    top: element.offsetTop - 70, // Компенсируем высоту шапки
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
